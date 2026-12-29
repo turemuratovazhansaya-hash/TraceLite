@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: trace-lite-app
+    runtime: python
+    plan: free
+    rootDir: trace_lite_final
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run ui_part.py --server.address 0.0.0.0 --server.port $PORT --server.headless true --browser.gatherUsageStats false
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: trace-lite-db
+          property: connectionString
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+
+databases:
+  - name: trace-lite-db
+    databaseName: trace_lite
+    user: trace_lite_user
+    plan: free

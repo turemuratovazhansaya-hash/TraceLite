@@ -1,0 +1,11 @@
+streamlit
+pandas
+numpy
+networkx
+matplotlib
+reportlab
+google-genai
+python-dotenv
+SQLAlchemy
+psycopg[binary]
+scikit-learn
